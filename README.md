@@ -53,7 +53,7 @@ src/
   utils/        Constants, formatters, ids, layout helpers
   styles/       Design tokens (light and dark), global CSS
 tests/          Engine, import/export, graph adapter, component and full-app flow tests
-docs/           Plan, algorithms, data model, UI guidelines, test cases, viva prep
+docs/           Plan, algorithms, data model, UI guidelines, test cases
 ```
 
 ## Documentation
@@ -63,7 +63,6 @@ docs/           Plan, algorithms, data model, UI guidelines, test cases, viva pr
 - `docs/DATA_MODEL.md`: automaton schema and JSON format
 - `docs/UI_GUIDELINES.md`: tokens, colors, component rules
 - `docs/TEST_CASES.md`: what is tested and the expected results
-- `docs/VIVA_PREP.md`: short answers to the likely viva questions
 
 ## Known limits
 
