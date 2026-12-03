@@ -43,7 +43,7 @@ Use a **client-side React application written in JavaScript**.
 5. Visualize every step of execution.
 6. Explain why a string is accepted or rejected.
 7. Provide a polished, accessible, responsive interface.
-8. Make the code understandable to future developers and easy to explain in a viva.
+8. Make the code understandable to future developers and easy to maintain.
 
 ## 1.3 Non-goals for the first release
 
@@ -434,7 +434,7 @@ else:
     REJECT
 ```
 
-A key viva point: an NFA does not randomly select one path. The simulator tracks all reachable possibilities. A string is accepted if **at least one path** ends in an accepting state after consuming the entire input.
+A key point: an NFA does not randomly select one path. The simulator tracks all reachable possibilities. A string is accepted if **at least one path** ends in an accepting state after consuming the entire input.
 
 ## 6.3 ε-NFA execution logic
 
@@ -1325,7 +1325,7 @@ A practical schedule for a student project is approximately 3–4 weeks, dependi
 | M6 | Trace playback and inspector | 2–3 days | Step-by-step simulator |
 | M7 | Examples and builder | 3–5 days | Custom automata workflow |
 | M8 | Testing, polish and documentation | 2–3 days | Release candidate |
-| M9 | Final demo and viva preparation | 1 day | Demonstration-ready project |
+| M9 | Final demo and release | 1 day | Demonstration-ready project |
 
 The schedule is an estimate, not a fixed commitment. Prioritize correctness of the algorithms over finishing every optional feature.
 
@@ -1526,40 +1526,7 @@ For every example, include a verified transition table and test strings. The vis
 
 ---
 
-# 19. Viva Preparation
-
-Be prepared to explain the implementation, not just demonstrate the interface.
-
-Likely questions:
-1. What is a finite automaton?
-2. Define DFA formally.
-3. Define NFA formally.
-4. What is the difference between DFA and NFA transition functions?
-5. Why does an NFA maintain a set of active states?
-6. What is an epsilon transition?
-7. What is epsilon closure?
-8. How does the simulator decide acceptance?
-9. Can an NFA have more than one accepting path?
-10. Can every NFA be converted to an equivalent DFA?
-11. What is the time complexity of DFA processing?
-12. What is the worst-case number of active states in an NFA?
-13. Why is a Set useful for NFA execution?
-14. Why are graph visualization and automata logic separated?
-15. How does the step-by-step execution trace work?
-16. How does the theme preference persist after refresh?
-17. How does the application prevent invalid automata from running?
-
-Important complexity points:
-- DFA processing: O(n) expected with constant-average-time transition lookup.
-- NFA simulation with sets: O(n × (|Q| + |Δ|)) is a conservative bound for a straightforward implementation; with indexed transitions, actual work depends on reachable transitions per symbol.
-- Epsilon closure: O(|Q| + |Δε|) for a traversal over the epsilon-transition subgraph.
-- NFA-to-DFA subset construction can produce up to 2^|Q| DFA states.
-
-Be precise about the implementation's actual data structures and complexity rather than memorizing a bound that does not match the code.
-
----
-
-# 20. Recommended Build Order — Do Not Skip This
+# 19. Recommended Build Order — Do Not Skip This
 
 The safest implementation sequence is:
 
@@ -1577,7 +1544,7 @@ The safest implementation sequence is:
 12. Build the custom automaton editor.
 13. Add import/export and local persistence.
 14. Polish responsiveness, accessibility and empty/error states.
-15. Complete testing, documentation and viva preparation.
+15. Complete testing and documentation.
 
 ## Final recommendation
 
