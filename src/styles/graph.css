@@ -1,0 +1,6 @@
+/* Container for the Cytoscape canvas. Colors come from tokens, so the canvas follows the theme. */
+.graph-canvas {
+  background-color: var(--surface);
+  background-image: radial-gradient(var(--border) 1px, transparent 1px);
+  background-size: 22px 22px;
+}

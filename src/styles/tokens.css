@@ -1,0 +1,55 @@
+/*
+ * Semantic design tokens (plan section 5.2).
+ * Components use these variables, never hardcoded colors, so both themes stay in sync.
+ * The `.dark` class is set on <html> by ThemeProvider.
+ */
+:root {
+  --app-bg: #f6f8fc;
+  --surface: #ffffff;
+  --surface-muted: #eef2f8;
+  --text-primary: #172033;
+  --text-secondary: #5b667a;
+  --border: #dce3ed;
+  --primary: #4f46e5;
+  --primary-contrast: #ffffff;
+  --success: #15803d;
+  --danger: #b91c1c;
+  --warning: #b45309;
+  --info: #0369a1;
+  --focus: #2563eb;
+
+  /* Graph-specific tokens (plan section 5.3). Read by graphAdapter via getComputedStyle. */
+  --graph-node-fill: #ffffff;
+  --graph-node-border: #64748b;
+  --graph-edge: #94a3b8;
+  --graph-label: #172033;
+  --graph-active: #4f46e5;
+  --graph-visited: #0d9488;
+  --graph-path: #15803d;
+  --graph-dead: #b91c1c;
+}
+
+.dark {
+  --app-bg: #0b1020;
+  --surface: #121a2b;
+  --surface-muted: #1a263a;
+  --text-primary: #f1f5f9;
+  --text-secondary: #a8b3c7;
+  --border: #29364b;
+  --primary: #818cf8;
+  --primary-contrast: #0b1020;
+  --success: #4ade80;
+  --danger: #f87171;
+  --warning: #fbbf24;
+  --info: #38bdf8;
+  --focus: #93c5fd;
+
+  --graph-node-fill: #121a2b;
+  --graph-node-border: #94a3b8;
+  --graph-edge: #64748b;
+  --graph-label: #f1f5f9;
+  --graph-active: #818cf8;
+  --graph-visited: #2dd4bf;
+  --graph-path: #4ade80;
+  --graph-dead: #f87171;
+}

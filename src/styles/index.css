@@ -1,0 +1,65 @@
+@import 'tailwindcss';
+@import './tokens.css';
+@import './graph.css';
+
+/* Class-based dark mode, toggled by ThemeProvider. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Expose the semantic tokens as Tailwind colors: bg-surface, text-primary, border-line, ... */
+@theme inline {
+  --color-app: var(--app-bg);
+  --color-surface: var(--surface);
+  --color-muted: var(--surface-muted);
+  --color-ink: var(--text-primary);
+  --color-ink-2: var(--text-secondary);
+  --color-line: var(--border);
+  --color-brand: var(--primary);
+  --color-brand-contrast: var(--primary-contrast);
+  --color-ok: var(--success);
+  --color-bad: var(--danger);
+  --color-warn: var(--warning);
+  --color-info: var(--info);
+  --color-focus: var(--focus);
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, 'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background: var(--app-bg);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Visible keyboard focus everywhere (plan section 17). */
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Smooth but short theme and state changes; disabled for reduced-motion users. */
+@media (prefers-reduced-motion: no-preference) {
+  body,
+  .themed {
+    transition:
+      background-color 150ms ease,
+      color 150ms ease,
+      border-color 150ms ease;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
